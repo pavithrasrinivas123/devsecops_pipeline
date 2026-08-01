@@ -1,29 +1,24 @@
 pipeline {
+
     agent any
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
-
         stage('Build') {
             steps {
-                bat '.\\mvnw.cmd clean package'
+                sh './mvnw clean package'
             }
         }
 
         stage('Test') {
             steps {
-                bat '.\\mvnw.cmd test'
+                sh './mvnw test'
             }
         }
 
-        stage('Build Docker Image') {
+        stage('Docker Build') {
             steps {
-                bat 'docker build -t ecommerce-app:latest .'
+                sh 'docker build -t ecommerce-app:latest .'
             }
         }
     }
