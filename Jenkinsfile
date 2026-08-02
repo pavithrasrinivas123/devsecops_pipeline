@@ -1,19 +1,23 @@
 pipeline {
-
     agent any
 
     stages {
 
-        stage('Build') {
+        stage('Checkout') {
             steps {
-                sh 'chmod +x mvnw'
-                sh './mvnw clean package'
+                checkout scm
             }
         }
 
-        stage('Test') {
+        stage('Build') {
             steps {
                 sh 'chmod +x mvnw'
+                sh './mvnw clean package -DskipTests'
+            }
+        }
+
+        stage('Unit Test') {
+            steps {
                 sh './mvnw test'
             }
         }
@@ -22,6 +26,16 @@ pipeline {
             steps {
                 sh 'docker build -t ecommerce-app:latest .'
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed!'
         }
     }
 }
