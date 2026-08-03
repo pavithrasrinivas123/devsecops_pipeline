@@ -1,8 +1,10 @@
 pipeline {
+
     agent any
 
     environment {
         SCANNER_HOME = tool 'SonarScanner'
+        IMAGE_NAME = "palluu123/ecommerce-app:latest"
     }
 
     stages {
@@ -47,24 +49,46 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t ecommerce-app:latest .'
+                sh 'docker build -t $IMAGE_NAME .'
             }
         }
 
         stage('Trivy Image Scan') {
             steps {
-                sh 'trivy image --severity HIGH,CRITICAL --exit-code 0 ecommerce-app:latest'
+                sh 'trivy image --severity HIGH,CRITICAL --exit-code 0 $IMAGE_NAME'
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+
+                    sh '''
+                    echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                    docker push $IMAGE_NAME
+                    docker logout
+                    '''
+                }
             }
         }
     }
 
     post {
+
         success {
-            echo 'Pipeline completed successfully!'
+            echo '🎉 DevSecOps Pipeline completed successfully!'
         }
 
         failure {
-            echo 'Pipeline failed!'
+            echo '❌ Pipeline failed!'
+        }
+
+        always {
+            cleanWs()
         }
     }
 }
