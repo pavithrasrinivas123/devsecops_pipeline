@@ -20,7 +20,7 @@ spec:
       containers:
       - name: ecommerce
 
-        image: palluu123/ecommerce-app:latest
+        image: palluu123/ecommerce-app:2.1 
 
         imagePullPolicy: Always
 
