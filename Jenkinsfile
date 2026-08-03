@@ -1,10 +1,5 @@
 pipeline {
-
     agent any
-
-    tools {
-        maven 'Maven'
-    }
 
     environment {
         SCANNER_HOME = tool 'SonarScanner'
@@ -49,12 +44,15 @@ pipeline {
                 sh 'docker build -t ecommerce-app:latest .'
             }
         }
-
     }
 
     post {
         success {
             echo 'Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'Pipeline failed!'
         }
     }
 }
