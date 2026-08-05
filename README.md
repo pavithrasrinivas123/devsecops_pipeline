@@ -181,4 +181,62 @@ http://localhost:3000
 
 ✔ Prometheus
 
+
+
+# 📋 Daily Commands
+
+## Start Docker Desktop
+
+Start Docker Desktop before running any commands.
+
+---
+
+## Start Minikube
+
+```bash
+minikube start
+```
+
+---
+
+## Check Cluster
+
+```bash
+kubectl get nodes
+kubectl get pods
+kubectl get svc
+```
+
+---
+
+## Open Application
+
+```bash
+minikube service ecommerce-service --url
+```
+
+---
+
+## Open Grafana
+
+```bash
+kubectl port-forward svc/grafana 3000:80 -n monitoring
+```
+
+---
+
+## Open ArgoCD
+
+```bash
+kubectl port-forward svc/argocd-server 8081:443 -n argocd
+```
+
+---
+
+## Stop Minikube
+
+```bash
+minikube stop
+```
+
 ✔ Grafana
