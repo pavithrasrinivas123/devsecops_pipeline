@@ -1,294 +1,184 @@
-# 🚀 DevSecOps CI/CD Pipeline for Spring Boot E-Commerce Application
+# 🚀 Project Workflow
 
-A production-inspired DevSecOps project demonstrating an end-to-end CI/CD pipeline for deploying a Spring Boot application to Kubernetes using GitOps practices.
+## Step 1 - Clone the Repository
 
-The project automates application build, testing, code quality analysis, security scanning, containerization, deployment, and monitoring.
-
----
-
-# 📌 Project Overview
-
-This project showcases a complete DevSecOps workflow using modern cloud-native tools.
-
-Every code change pushed to GitHub automatically triggers:
-
-✅ Maven Build
-
-✅ Unit Tests
-
-✅ SonarQube Code Analysis
-
-✅ Trivy Vulnerability Scan
-
-✅ Docker Image Build
-
-✅ Docker Hub Push
-
-✅ Kubernetes Deployment
-
-✅ ArgoCD GitOps Synchronization
-
-✅ Prometheus Monitoring
-
-✅ Grafana Dashboard
-
----
-
-# 🏗 Architecture
-
-(Add architecture diagram here)
-
----
-
-# 🛠 Tech Stack
-
-| Category | Technologies |
-|-----------|-------------|
-| Language | Java 17 |
-| Framework | Spring Boot |
-| Build Tool | Maven |
-| Database | H2 Database |
-| Containerization | Docker |
-| Container Registry | Docker Hub |
-| CI | Jenkins |
-| Code Quality | SonarQube |
-| Security Scan | Trivy |
-| Orchestration | Kubernetes (Minikube) |
-| GitOps | ArgoCD |
-| Monitoring | Prometheus |
-| Visualization | Grafana |
-| Version Control | Git & GitHub |
-
----
-
-# ✨ Features
-
-- RESTful Product APIs
-- Dockerized Spring Boot Application
-- Jenkins CI/CD Pipeline
-- Automated Docker Image Build
-- Vulnerability Scanning using Trivy
-- Code Quality Analysis using SonarQube
-- Kubernetes Deployment
-- GitOps with ArgoCD
-- Metrics Collection using Prometheus
-- Grafana Monitoring Dashboard
-- Rolling Updates
-- Production-style Deployment Workflow
-
----
-
-# 📂 Project Structure
-
-```
-ecommerce/
-
-│
-
-├── src/
-
-├── Dockerfile
-
-├── Jenkinsfile
-
-├── pom.xml
-
-├── README.md
-
-│
-
-├── k8s/
-
-│ ├── deployment.yaml
-
-│ └── service.yaml
-
-│
-
-└── screenshots/
-
+```bash
+git clone https://github.com/pavithrasrinivas123/ecommerce.git
+cd ecommerce
 ```
 
 ---
 
-# 🔄 CI/CD Pipeline
+## Step 2 - Build the Application
 
-Developer pushes code
-
-↓
-
-GitHub
-
-↓
-
-Jenkins Pipeline
-
-↓
-
-Maven Build
-
-↓
-
-Unit Testing
-
-↓
-
-SonarQube Scan
-
-↓
-
-Trivy Scan
-
-↓
-
-Docker Build
-
-↓
-
-Docker Push
-
-↓
-
-ArgoCD
-
-↓
-
-Kubernetes Deployment
-
-↓
-
-Prometheus Monitoring
-
-↓
-
-Grafana Dashboard
-
----
-
-# ☸ Kubernetes Deployment
-
-Deployment:
-
-- 2 Replicas
-- Rolling Updates
-- Docker Image from Docker Hub
-
-Service:
-
-- NodePort Service
-- Port 80 → 8080
-
----
-
-# 📊 Monitoring
-
-Prometheus collects:
-
-- JVM Metrics
-- HTTP Metrics
-- CPU Usage
-- Memory Usage
-
-Grafana visualizes:
-
-- Request Rate
-- CPU
-- Memory
-- JVM Heap
-- Response Time
-
----
-
-# 📷 Screenshots
-
-Add screenshots of:
-
-- Jenkins Pipeline
-- SonarQube Dashboard
-- Trivy Scan
-- Docker Hub Repository
-- Kubernetes Pods
-- ArgoCD Dashboard
-- Prometheus
-- Grafana
-- Application API
-
----
-
-# 🚀 Running Locally
-
-Clone repository
-
-```
-git clone https://github.com/USERNAME/ecommerce.git
-```
-
-Build
-
-```
+```bash
 mvn clean package
 ```
 
-Run
+---
 
-```
+## Step 3 - Run Locally
+
+```bash
 java -jar target/ecommerce.jar
 ```
 
-Docker
+Visit:
 
 ```
-docker build -t ecommerce .
-docker run -p 8080:8080 ecommerce
-```
-
-Deploy
-
-```
-kubectl apply -f k8s/
+http://localhost:8080/products
 ```
 
 ---
 
-# 📈 Pipeline Stages
+## Step 4 - Build Docker Image
 
-✔ Checkout
-
-✔ Build
-
-✔ Unit Test
-
-✔ SonarQube Analysis
-
-✔ Trivy Scan
-
-✔ Docker Build
-
-✔ Docker Push
-
-✔ Kubernetes Deployment
-
-✔ Monitoring
+```bash
+docker build -t palluu123/ecommerce-app:1.0 .
+```
 
 ---
 
-# 🔮 Future Enhancements
+## Step 5 - Push Image
 
-- MySQL Database
-- Helm Charts
-- AWS EKS Deployment
-- Terraform Infrastructure
-- Horizontal Pod Autoscaler
-- GitHub Actions Support
-- Redis Cache
-- JWT Authentication
+```bash
+docker login
+docker push palluu123/ecommerce-app:1.0
+```
 
 ---
 
-# 👩‍💻 Author
+## Step 6 - Start Minikube
 
-**Pavithra S**
+```bash
+minikube start --driver=docker
+```
 
-GitHub: https://github.com/pavithrasrinivas123
+Verify:
 
-LinkedIn: (Your LinkedIn)
+```bash
+kubectl get nodes
+```
+
+---
+
+## Step 7 - Deploy Application
+
+```bash
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+```
+
+Verify:
+
+```bash
+kubectl get deployments
+kubectl get pods
+kubectl get svc
+```
+
+Open:
+
+```bash
+minikube service ecommerce-service --url
+```
+
+---
+
+## Step 8 - Configure Jenkins
+
+- Install required plugins
+- Create Pipeline Job
+- Connect GitHub Repository
+- Configure SonarQube Token
+- Configure Docker Hub Credentials
+
+Run Build.
+
+---
+
+## Step 9 - SonarQube
+
+Start SonarQube
+
+```bash
+docker start sonarqube
+```
+
+Open:
+
+```
+http://localhost:9000
+```
+
+---
+
+## Step 10 - Trivy
+
+```bash
+trivy image palluu123/ecommerce-app:1.0
+```
+
+---
+
+## Step 11 - Install ArgoCD
+
+```bash
+kubectl create namespace argocd
+```
+
+```bash
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+```
+
+Port Forward
+
+```bash
+kubectl port-forward svc/argocd-server -n argocd 8081:443
+```
+
+Open
+
+```
+https://localhost:8081
+```
+
+---
+
+## Step 12 - Install Prometheus
+
+```bash
+helm install prometheus prometheus-community/prometheus -n monitoring --create-namespace
+```
+
+---
+
+## Step 13 - Install Grafana
+
+```bash
+helm install grafana grafana/grafana -n monitoring
+```
+
+Open:
+
+```
+http://localhost:3000
+```
+
+---
+
+## Step 14 - Verify Everything
+
+✔ Jenkins
+
+✔ SonarQube
+
+✔ Docker Hub
+
+✔ Kubernetes
+
+✔ ArgoCD
+
+✔ Prometheus
+
+✔ Grafana
