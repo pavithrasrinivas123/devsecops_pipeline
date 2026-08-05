@@ -1,21 +1,44 @@
-# 🚀 Project Workflow
+# 🚀 DevSecOps CI/CD Pipeline for Spring Boot E-Commerce Application
 
-## Step 1 - Clone the Repository
+## 📌 Project Overview
 
-```bash
-git clone https://github.com/pavithrasrinivas123/ecommerce.git
-cd ecommerce
-```
+## 🏗️ Architecture Diagram
+
+## 🛠️ Tech Stack
+
+## 📁 Project Structure
+
+## ✨ Features
+
+## 📋 Prerequisites
+
+- Java 17
+- Maven
+- Docker Desktop
+- Minikube
+- kubectl
+- Helm
+- Git
+- Jenkins
+- SonarQube
+- Trivy
 
 ---
 
-## Step 2 - Build the Application
+# 🚀 Complete Setup Guide
+
+## Step 1 - Clone Repository
+
+```bash
+git clone https://github.com/username/ecommerce.git
+cd ecommerce
+```
+
+## Step 2 - Build Application
 
 ```bash
 mvn clean package
 ```
-
----
 
 ## Step 3 - Run Locally
 
@@ -23,30 +46,18 @@ mvn clean package
 java -jar target/ecommerce.jar
 ```
 
-Visit:
-
-```
-http://localhost:8080/products
-```
-
----
-
 ## Step 4 - Build Docker Image
 
 ```bash
-docker build -t palluu123/ecommerce-app:1.0 .
+docker build -t username/ecommerce-app:1.0 .
 ```
 
----
-
-## Step 5 - Push Image
+## Step 5 - Push Docker Image
 
 ```bash
 docker login
-docker push palluu123/ecommerce-app:1.0
+docker push username/ecommerce-app:1.0
 ```
-
----
 
 ## Step 6 - Start Minikube
 
@@ -54,22 +65,14 @@ docker push palluu123/ecommerce-app:1.0
 minikube start --driver=docker
 ```
 
-Verify:
-
-```bash
-kubectl get nodes
-```
-
----
-
-## Step 7 - Deploy Application
+## Step 7 - Deploy to Kubernetes
 
 ```bash
 kubectl apply -f k8s/deployment.yaml
 kubectl apply -f k8s/service.yaml
 ```
 
-Verify:
+Verify
 
 ```bash
 kubectl get deployments
@@ -77,49 +80,40 @@ kubectl get pods
 kubectl get svc
 ```
 
-Open:
+Open application
 
 ```bash
 minikube service ecommerce-service --url
 ```
 
----
-
 ## Step 8 - Configure Jenkins
 
-- Install required plugins
-- Create Pipeline Job
-- Connect GitHub Repository
+- Install Suggested Plugins
+- Configure Maven
+- Configure Docker
+- Configure DockerHub Credentials
 - Configure SonarQube Token
-- Configure Docker Hub Credentials
-
-Run Build.
-
----
+- Create Pipeline Job
+- Add Jenkinsfile
+- Run Pipeline
 
 ## Step 9 - SonarQube
-
-Start SonarQube
 
 ```bash
 docker start sonarqube
 ```
 
-Open:
+Open
 
 ```
 http://localhost:9000
 ```
 
----
-
-## Step 10 - Trivy
+## Step 10 - Trivy Scan
 
 ```bash
-trivy image palluu123/ecommerce-app:1.0
+trivy image username/ecommerce-app:1.0
 ```
-
----
 
 ## Step 11 - Install ArgoCD
 
@@ -131,10 +125,25 @@ kubectl create namespace argocd
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
 ```
 
+Get Password
+
+```bash
+kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}"
+```
+
+PowerShell Decode
+
+```powershell
+[System.Text.Encoding]::UTF8.GetString(
+[System.Convert]::FromBase64String(
+(kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}")
+))
+```
+
 Port Forward
 
 ```bash
-kubectl port-forward svc/argocd-server -n argocd 8081:443
+kubectl port-forward svc/argocd-server 8081:443 -n argocd
 ```
 
 Open
@@ -143,7 +152,11 @@ Open
 https://localhost:8081
 ```
 
----
+Username
+
+```
+admin
+```
 
 ## Step 12 - Install Prometheus
 
@@ -151,7 +164,15 @@ https://localhost:8081
 helm install prometheus prometheus-community/prometheus -n monitoring --create-namespace
 ```
 
----
+Open
+
+```bash
+kubectl port-forward svc/prometheus-server 9090:80 -n monitoring
+```
+
+```
+http://localhost:9090
+```
 
 ## Step 13 - Install Grafana
 
@@ -159,28 +180,103 @@ helm install prometheus prometheus-community/prometheus -n monitoring --create-n
 helm install grafana grafana/grafana -n monitoring
 ```
 
-Open:
+Get Password
+
+```powershell
+[System.Text.Encoding]::UTF8.GetString(
+[System.Convert]::FromBase64String(
+(kubectl get secret grafana -n monitoring -o jsonpath="{.data.admin-password}")
+))
+```
+
+Open
+
+```bash
+kubectl port-forward svc/grafana 3000:80 -n monitoring
+```
 
 ```
 http://localhost:3000
 ```
 
+Username
+
+```
+admin
+```
+
 ---
 
-## Step 14 - Verify Everything
+# 📋 Daily Startup Commands
 
-✔ Jenkins
+```bash
+# Start Docker Desktop
 
-✔ SonarQube
+minikube start
 
-✔ Docker Hub
+kubectl get nodes
 
-✔ Kubernetes
+kubectl get pods
 
-✔ ArgoCD
+kubectl get svc
 
-✔ Prometheus
+minikube service ecommerce-service --url
 
+kubectl port-forward svc/prometheus-server 9090:80 -n monitoring
+
+kubectl port-forward svc/grafana 3000:80 -n monitoring
+
+kubectl port-forward svc/argocd-server 8081:443 -n argocd
+```
+
+---
+
+# 🌐 Service URLs
+
+| Service | URL |
+|---------|-----|
+| Spring Boot | `minikube service ecommerce-service --url` |
+| Jenkins | http://localhost:8080 |
+| SonarQube | http://localhost:9000 |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3000 |
+| ArgoCD | https://localhost:8081 |
+
+---
+
+# 🔧 Troubleshooting
+
+- Docker Desktop not running
+- Minikube not starting
+- CrashLoopBackOff
+- ImagePullBackOff
+- H2 Driver Missing
+- Port 8080 Already in Use
+- Jenkins Pipeline Failed
+- SonarQube Connection Error
+- Trivy Scan Failed
+- ArgoCD Sync Failed
+- Prometheus Not Accessible
+- Grafana Login Failed
+
+---
+
+# 📸 Screenshots
+
+- Jenkins Pipeline Success
+- SonarQube Analysis
+- Docker Hub Image
+- Kubernetes Pods
+- ArgoCD Synced Application
+- Prometheus Targets
+- Grafana Dashboard
+- Application API Response
+
+---
+
+# 👨‍💻 Author
+
+Pavithra Srinivas
 
 
 # 📋 Daily Commands
