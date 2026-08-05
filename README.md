@@ -30,14 +30,16 @@
 ## Step 1 - Clone Repository
 
 ```bash
-git clone https://github.com/username/ecommerce.git
-cd ecommerce
+git clone https://github.com/pavithrasrinivas123/devsecops_pipeline.git
+cd devsecops_pipeline
 ```
 
 ## Step 2 - Build Application
 
 ```bash
 mvn clean package
+If the above didn't work use below one
+.\mvnw.cmd clean package -DskipTests 
 ```
 
 ## Step 3 - Run Locally
